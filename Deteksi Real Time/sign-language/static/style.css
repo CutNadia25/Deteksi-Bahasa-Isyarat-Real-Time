@@ -1,0 +1,355 @@
+/* =====================================
+   RESET DAN PENGATURAN DASAR
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 28px 20px 60px;
+}
+
+.container {
+    width: 1280px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111827;
+    border: 1px solid #1e2d45;
+    border-radius: 16px;
+    padding: 18px 26px;
+}
+
+.header-left h1 {
+    color: #e2e8f0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.header-left p {
+    color: #475569;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.badge {
+    background: #0f2a40;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid #164e63;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================
+   LAYOUT UTAMA — 3 KOLOM
+===================================== */
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 200px 280px;
+    gap: 16px;
+    align-items: start;
+}
+
+
+/* =====================================
+   KOLOM 1: KAMERA
+===================================== */
+
+.camera-panel {
+    background: #111827;
+    border: 1px solid #1e2d45;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.camera-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.camera-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #1e2d45;
+    background: #0b1120;
+}
+
+video {
+    width: 100%;
+    display: block;
+    transform: scaleX(-1);
+    border-radius: 12px;
+}
+
+canvas { display: none; }
+
+.camera-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    border-radius: 99px;
+    padding: 5px 12px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+}
+
+.camera-overlay span {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.mode-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #1e2d45;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #0b1120;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.18s;
+}
+
+.mode-btn:hover  { border-color: #38bdf8; color: #38bdf8; background: #0f2234; }
+.mode-btn.active { background: #0f2a40; border-color: #38bdf8; color: #38bdf8; }
+
+
+/* =====================================
+   KOLOM 2: HASIL PREDIKSI
+===================================== */
+
+.result-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-card {
+    background: #111827;
+    border: 1px solid #1e2d45;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+}
+
+.result-card .label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.result-display {
+    background: #0b1120;
+    border: 1px solid #1e2d45;
+    border-radius: 12px;
+    padding: 28px 12px;
+    margin-bottom: 14px;
+}
+
+#hasil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 6vw, 56px);
+    font-weight: 700;
+    color: #38bdf8;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    min-height: 70px;
+    text-align: center;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    padding: 0 4px;
+}
+
+.mode-tag {
+    font-size: 12px;
+    color: #475569;
+}
+
+#modeText {
+    color: #64748b;
+    font-weight: 500;
+}
+
+
+/* =====================================
+   KOLOM 3: PANDUAN
+===================================== */
+
+.panduan-panel {
+    background: #111827;
+    border: 1px solid #1e2d45;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    /* tinggi mengikuti kamera */
+    max-height: 600px;
+    overflow: hidden;
+}
+
+.panduan-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panduan-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.panduan-tabs {
+    display: flex;
+    gap: 6px;
+}
+
+.ptab {
+    flex: 1;
+    padding: 6px 8px;
+    border: 1px solid #1e2d45;
+    border-radius: 8px;
+    background: #0b1120;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.ptab:hover  { border-color: #38bdf8; color: #38bdf8; }
+.ptab.active { background: #0f2a40; border-color: #38bdf8; color: #38bdf8; }
+
+
+/* =====================================
+   GRID GAMBAR GERAKAN
+===================================== */
+
+.tab-content {
+    overflow-y: auto;
+    max-height: 480px;
+    padding-right: 4px;
+}
+
+/* scrollbar tipis */
+.tab-content::-webkit-scrollbar       { width: 4px; }
+.tab-content::-webkit-scrollbar-track { background: transparent; }
+.tab-content::-webkit-scrollbar-thumb { background: #1e2d45; border-radius: 99px; }
+
+.gesture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.gesture-card {
+    background: #0b1120;
+    border: 1px solid #1e2d45;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    transition: border-color 0.15s;
+}
+
+.gesture-card:hover { border-color: #38bdf8; }
+
+.gesture-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.gesture-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 4px;
+}
+
+.grid-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #475569;
+    font-size: 13px;
+    padding: 30px 0;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+    .container { width: 100%; }
+    .panduan-panel { max-height: none; }
+    .tab-content   { max-height: none; }
+}

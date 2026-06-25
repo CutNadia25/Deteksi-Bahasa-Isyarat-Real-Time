@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahasa Isyarat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- 1. tampilan antar muka HEADER -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Deteksi Bahasa Isyarat</h1>
+                <p>Huruf &bull; Angka &bull; Kata &mdash; secara langsung dari kamera</p>
+            </div>
+            <span class="badge">Live</span>
+        </div>
+
+
+        <!-- 2. menampilkan web cam LAYOUT UTAMA: 3 KOLOM -->
+        <div class="main-layout">
+            
+            <!-- KOLOM 1: KAMERA -->
+            <div class="camera-panel">
+
+                <span class="camera-label">Kamera</span>
+
+                <div class="camera-wrap">
+                    <video id="video" autoplay></video>
+                    <canvas id="canvas" width="640" height="480"></canvas>
+                    <div class="camera-overlay">
+                        <div class="dot"></div>
+                        <span>Aktif</span>
+                    </div>
+                </div>
+                
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="setMode('huruf', this)">Huruf</button>
+                    <button class="mode-btn" onclick="setMode('angka', this)">Angka</button>
+                    <button class="mode-btn" onclick="setMode('kata', this)">Kata</button>
+                </div>
+
+            </div>
+
+
+            <!-- KOLOM 3: HASIL prediksi -->
+            <div class="result-panel">
+
+                <div class="result-card">
+                    <div class="label">Hasil Prediksi</div>
+                    <div class="result-display">
+                        <span id="hasil">-</span>
+                    </div>
+                    <div class="mode-tag">
+                        Mode aktif: <span id="modeText">Huruf</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- KOLOM 5: PANDUAN -->
+            <div class="panduan-panel">
+
+                <div class="panduan-header">
+                    <span class="panduan-title">Panduan Gerakan</span>
+                    <div class="panduan-tabs">
+                        <button class="ptab active" onclick="switchTab('huruf', this)">Huruf</button>
+                        <button class="ptab" onclick="switchTab('angka', this)">Angka</button>
+                        <button class="ptab" onclick="switchTab('kata', this)">Kata</button>
+                    </div>
+                </div>
+
+                <div id="tab-huruf" class="tab-content">
+                    <div class="gesture-grid" id="grid-huruf">
+                        <div class="grid-loading">Memuat gambar...</div>
+                    </div>
+                </div>
+
+                <div id="tab-angka" class="tab-content" style="display:none;">
+                    <div class="gesture-grid" id="grid-angka">
+                        <div class="grid-loading">Memuat gambar...</div>
+                    </div>
+                </div>
+
+                <div id="tab-kata" class="tab-content" style="display:none;">
+                    <div class="gesture-grid" id="grid-kata">
+                        <div class="grid-loading">Memuat gambar...</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
